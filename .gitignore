@@ -1,0 +1,27 @@
+# Maven
+target/
+*.class
+
+# Kafka & ZooKeeper Temp Data Directories
+data/
+data/zookeeper/
+data/kafka-logs/
+
+# Log files
+logs/
+*.log
+
+# OS temporary files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+.factorypath

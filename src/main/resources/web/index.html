@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Stream Telemetry & Anomaly Analyzer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-chart-line wave-icon"></i>
+                <div class="title-sub">
+                    <h1>STREAMING METRICS ANALYZER</h1>
+                    <span class="subtext">Apache Kafka & Java Stream Processing Pipeline</span>
+                </div>
+            </div>
+            <div class="system-status" id="system-status">
+                <span class="status-indicator active"></span>
+                <span class="status-text">SYSTEM HEALTHY</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Cards Row -->
+            <section class="metrics-row">
+                <!-- Card 1: Live Value -->
+                <div class="metric-card active-metric" id="current-val-card">
+                    <div class="card-header">
+                        <span>LIVE VALUE</span>
+                        <i class="fa-solid fa-gauge-high card-icon"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="value-display">
+                            <span class="main-val" id="current-value">0.00</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <p class="val-desc">CPU Utilization Telemetry</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Rolling Stats -->
+                <div class="metric-card">
+                    <div class="card-header">
+                        <span>ROLLING STATISTICS</span>
+                        <i class="fa-solid fa-calculator card-icon"></i>
+                    </div>
+                    <div class="card-body stats-body">
+                        <div class="stat-item">
+                            <span class="stat-label">Rolling Average:</span>
+                            <span class="stat-val" id="rolling-avg">0.00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Std Deviation:</span>
+                            <span class="stat-val" id="std-dev">0.00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Current Z-Score:</span>
+                            <span class="stat-val" id="z-score">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Controller -->
+                <div class="metric-card control-card">
+                    <div class="card-header">
+                        <span>CONTROL INTERACTION</span>
+                        <i class="fa-solid fa-sliders card-icon"></i>
+                    </div>
+                    <div class="card-body control-body">
+                        <button id="btn-trigger-anomaly" class="btn btn-danger">
+                            <i class="fa-solid fa-bolt"></i> Trigger Anomaly Spike
+                        </button>
+                        <p class="control-help">Injects a high-value telemetry spike (>120%) directly into the Kafka data stream producer to verify real-time statistical anomaly detection.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="chart-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-chart-area"></i> Real-time Telemetry Processing (Last 100 Points)</h2>
+                        <div class="legend-badges">
+                            <span class="badge badge-raw">Raw Metric</span>
+                            <span class="badge badge-avg">Rolling Average</span>
+                            <span class="badge badge-std">±2.5σ Bounds</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="telemetryChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Anomalies List -->
+            <section class="anomalies-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-circle-exclamation text-danger"></i> Detected Anomalies Log</h2>
+                        <span class="badge badge-alert-count" id="anomaly-count">0 Detected</span>
+                    </div>
+                    <div class="anomalies-table-container">
+                        <table class="anomalies-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Metric</th>
+                                    <th>Value</th>
+                                    <th>Rolling Avg</th>
+                                    <th>Z-Score</th>
+                                    <th>Threshold</th>
+                                    <th>Action Taken</th>
+                                </tr>
+                            </thead>
+                            <tbody id="anomalies-log-body">
+                                <!-- Row template to be populated dynamically -->
+                                <tr class="no-anomalies-row">
+                                    <td colspan="7">No anomalies detected yet. System is operating normally.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
